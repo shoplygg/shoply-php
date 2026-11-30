@@ -257,7 +257,7 @@ final class Expenses
     /**
      * **Export expenses**
      *
-     * The expenses the same filters would list, as a CSV file or as a PDF on the store's letterhead. Refused with `business_details_required` until the store has its business details.
+     * The expenses the same filters would list, as a CSV file or as a PDF on the store's letterhead. The CSV holds at most 1,000,000 rows, and is refused with `422` `export_too_large` past that. A store makes or downloads one file of more than 1,000 rows at a time (`429` `export_running`). A `503` says it can't be made right now: `exports_busy` when too many are being made across Shoply, `export_unavailable` otherwise. Each of those three sends `Retry-After`. A refused file sends none of its rows. Refused with `business_details_required` until the store has its business details.
      *
      * Needs the `expenses.read` permission (Read Expenses). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
      *
@@ -271,6 +271,7 @@ final class Expenses
      * - `category`: Only expenses in this expense category, by its ID.
      * - `method`: Only expenses paid this way.
      * - `format`: A spreadsheet or a document. Left out, it is "csv".
+     * - `check`: For the CSV: `1` for how many rows it would have, as `{ rows }`, in place of the file, or the refusal it would get.
      *
      * @param array{
      *     range?: 'today'|'yesterday'|'7d'|'30d'|'this_week'|'last_week'|'this_month'|'last_month'|'this_year',
@@ -280,7 +281,8 @@ final class Expenses
      *     search?: string,
      *     category?: string,
      *     method?: 'card'|'bank'|'crypto'|'paypal'|'cash'|'other',
-     *     format?: 'csv'|'pdf'
+     *     format?: 'csv'|'pdf',
+     *     check?: '1'
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return \Shoply\File

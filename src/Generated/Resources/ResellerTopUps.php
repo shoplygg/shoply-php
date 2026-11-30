@@ -61,7 +61,7 @@ final class ResellerTopUps
     /**
      * **Export top-ups**
      *
-     * The top-ups the same filters would list, as a CSV file: Top-up ID, Reseller, Paid By, Amount, Currency, Paid With, Status, Opened and Paid. Every row the filters match is in the file, however many, sent as it is read. Add `check=1` for `{ rows }`, how many it would have, which is not counted. A store exports at most 30 files every 10 minutes, whatever they are of, whoever asks: after that the answer is 429.
+     * The top-ups the same filters would list, as a CSV file: Top-up ID, Reseller, Paid By, Amount, Currency, Paid With, Status, Opened and Paid. Every row the filters match is in the file. Add `check=1` for `{ rows }`, how many it would have, which is not counted. A store exports at most 30 files every 10 minutes, whatever they are of, whoever asks: after that the answer is 429. It holds at most 1,000,000 rows, and is refused with `422` `export_too_large` past that. A store makes or downloads one file of more than 1,000 rows at a time (`429` `export_running`). A `503` says it can't be made right now: `exports_busy` when too many are being made across Shoply, `export_unavailable` otherwise. Each of those three sends `Retry-After`. A refused file sends none of its rows.
      *
      * Needs the `resellers.read` permission (Read Resellers). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
      *

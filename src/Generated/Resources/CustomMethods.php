@@ -56,7 +56,7 @@ final class CustomMethods
      * - `kind`: `instructions`: the buyer is shown how to pay. `redirect`: the buyer is sent to a page of yours.
      * - `name`: What the checkout calls it, up to 60 characters.
      * - `description`: A line under its name at checkout, up to 160 characters.
-     * - `instructions`: For `instructions`: how to pay, in Markdown, up to 300 characters. `{order}`, `{amount}`, `{currency}`, `{email}` and `{store}` are filled in.
+     * - `instructions`: For `instructions`: how to pay, in Markdown, up to 1000 characters. `{order}`, `{amount}`, `{currency}`, `{email}` and `{store}` are filled in.
      * - `redirectUrl`: For `redirect`: the https address the buyer is sent to, up to 1000 characters, with the same variables filled in.
      * - `asksProof`: Whether the buyer is asked for a reference or a proof of payment, at least one.
      * - `requiresPicture`: Whether a proof of payment is required, whatever else is sent. Needs `asksProof`.
@@ -106,7 +106,7 @@ final class CustomMethods
      * - `kind`: `instructions`: the buyer is shown how to pay. `redirect`: the buyer is sent to a page of yours.
      * - `name`: What the checkout calls it, up to 60 characters.
      * - `description`: A line under its name at checkout, up to 160 characters.
-     * - `instructions`: For `instructions`: how to pay, in Markdown, up to 300 characters. `{order}`, `{amount}`, `{currency}`, `{email}` and `{store}` are filled in.
+     * - `instructions`: For `instructions`: how to pay, in Markdown, up to 1000 characters. `{order}`, `{amount}`, `{currency}`, `{email}` and `{store}` are filled in.
      * - `redirectUrl`: For `redirect`: the https address the buyer is sent to, up to 1000 characters, with the same variables filled in.
      * - `asksProof`: Whether the buyer is asked for a reference or a proof of payment, at least one.
      * - `requiresPicture`: Whether a proof of payment is required, whatever else is sent. Needs `asksProof`.

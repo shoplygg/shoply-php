@@ -247,7 +247,7 @@ final class Finance
     /**
      * **Export the books**
      *
-     * One of a period's files: `statement` (the profit and loss as a PDF, or as a CSV with `format=csv`), `countries`, `transactions` or `tax` (each a CSV), or `pack`, a ZIP of all of them with the expenses beside them. A store makes at most 20 reports every 10 minutes, counting this one, the other report, their files and the dashboard's Generate Report together: after that the answer is 429. Refused with `business_details_required` until the store has its business details.
+     * One of a period's files: `statement` (the profit and loss as a PDF, or as a CSV with `format=csv`), `countries`, `transactions` or `tax` (each a CSV), or `pack`, a ZIP of all of them with the expenses beside them. Each of `transactions` and `pack` holds at most 1,000,000 rows, and is refused with `422` `export_too_large` past that. A store makes or downloads one file of more than 1,000 rows at a time (`429` `export_running`). A `503` says it can't be made right now: `exports_busy` when too many are being made across Shoply, `export_unavailable` otherwise. Each of those three sends `Retry-After`. A refused file sends none of its rows. A store makes at most 20 reports every 10 minutes, counting this one, the other report, their files and the dashboard's Generate Report together: after that the answer is 429. Refused with `business_details_required` until the store has its business details.
      *
      * Needs the `finance.read` permission (Read Finance). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
      *
@@ -258,6 +258,7 @@ final class Finance
      * - `to`: Its last day, as `YYYY-MM-DD`.
      * - `tz`: The time zone those days are in, as an IANA name. Left out, UTC.
      * - `format`: For `statement`: `csv` for a spreadsheet in place of the PDF.
+     * - `check`: `1` for how many rows the file would have, as `{ rows }`, in place of the file, or the refusal it would get. Not counted against the store's reports, and refused with 429 where none are left. `rows` is null for the files that aren't made row by row.
      *
      * @param string $what Which file: `statement`, `countries`, `transactions`, `tax` or `pack`.
      * @param array{
@@ -265,7 +266,8 @@ final class Finance
      *     from?: string,
      *     to?: string,
      *     tz?: string,
-     *     format?: 'csv'
+     *     format?: 'csv',
+     *     check?: '1'
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return \Shoply\File
