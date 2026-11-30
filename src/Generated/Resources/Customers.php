@@ -209,7 +209,7 @@ final class Customers
     /**
      * **Get a customer**
      *
-     * One customer: their orders, what they have spent in the store's currency today (`totalSpend`, over `paidInCurrency` of their paid orders) and in any other (`otherSpend`), their balance and its history, their `tags`, whether they are blacklisted, and their affiliate figures if they are one.
+     * One customer: their orders, what they have spent in the store's currency today (`totalSpend`, over `paidInCurrency` of their paid orders) and in any other (`otherSpend`), their balance and its history, what of it is on hold (`balanceHolds`: each order, how much, and why: `coming`, `unconfirmed` or `part_paid`), their `tags`, whether they are blacklisted, and their affiliate figures if they are one.
      *
      * Needs the `customers.read` permission (Read Customers).
      *
@@ -217,6 +217,11 @@ final class Customers
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
      *     balance: int|float,
+     *     balanceHolds: list<array{
+     *         orderId: string,
+     *         amount: int|float,
+     *         why: string
+     *     }>,
      *     balanceAtCheckout: bool,
      *     tags: list<array{
      *         id: string,
@@ -265,7 +270,7 @@ final class Customers
     /**
      * **Change a customer's balance**
      *
-     * Adds to, takes from or sets the customer's balance at the store, which they can spend at checkout. Send an `Idempotency-Key` with this request, so that a retry does not credit twice. Answers the customer with the new balance and its history.
+     * Adds to, takes from or sets the customer's balance at the store, which they can spend at checkout. Send an `Idempotency-Key` with this request, so that a retry does not credit twice. Answers the customer with the new balance and its history. What is on hold for their orders (`balanceHolds`) can't be taken: a change that would leave less than that is refused with `422`, under `errors.amount`.
      *
      * Needs the `customers.balance` permission (Change Balances).
      *
@@ -284,6 +289,11 @@ final class Customers
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
      *     balance: int|float,
+     *     balanceHolds: list<array{
+     *         orderId: string,
+     *         amount: int|float,
+     *         why: string
+     *     }>,
      *     balanceAtCheckout: bool,
      *     tags: list<array{
      *         id: string,
@@ -337,6 +347,11 @@ final class Customers
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
      *     balance: int|float,
+     *     balanceHolds: list<array{
+     *         orderId: string,
+     *         amount: int|float,
+     *         why: string
+     *     }>,
      *     balanceAtCheckout: bool,
      *     tags: list<array{
      *         id: string,
@@ -394,6 +409,11 @@ final class Customers
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
      *     balance: int|float,
+     *     balanceHolds: list<array{
+     *         orderId: string,
+     *         amount: int|float,
+     *         why: string
+     *     }>,
      *     balanceAtCheckout: bool,
      *     tags: list<array{
      *         id: string,
@@ -446,6 +466,11 @@ final class Customers
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
      *     balance: int|float,
+     *     balanceHolds: list<array{
+     *         orderId: string,
+     *         amount: int|float,
+     *         why: string
+     *     }>,
      *     balanceAtCheckout: bool,
      *     tags: list<array{
      *         id: string,
@@ -491,6 +516,11 @@ final class Customers
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
      *     balance: int|float,
+     *     balanceHolds: list<array{
+     *         orderId: string,
+     *         amount: int|float,
+     *         why: string
+     *     }>,
      *     balanceAtCheckout: bool,
      *     tags: list<array{
      *         id: string,

@@ -94,6 +94,8 @@ abstract class CustomerBase implements Caller
      *
      * Everything the customer panel's first page shows: the buyer's email, what they have spent, their store balance, their 200 newest orders, and the downloads, files and setup instructions their paid orders hand over.
      *
+     * `balance` is null where they hold none. `amount` is all of it and `available` what they can spend now. `holds` is what is on hold of the rest: each order with part of it, how much, and `why`: `coming` (the payment is on its way), `unconfirmed` (nobody can say yet whether it was paid) or `part_paid` (only part of the payment has arrived). It is used when the payment arrives, and released when the payment fails or the order is cancelled.
+     *
      * `downloads.files` and `downloads.instructions` are every paid order's together. `downloads.orders` is the same an order at a time, newest first, as the customer panel shows it: each with what it bought, its own files and its own instructions. The store's `buttons` and `general` notes go with every order.
      *
      * `affiliate` is null unless the store has an affiliate programme the buyer is in or may join, and `subscriptions` says whether they have ever had one. Keys are not listed here: Get an order has them.
@@ -106,7 +108,16 @@ abstract class CustomerBase implements Caller
      * @return array{
      *     email: string,
      *     customerSince: string,
-     *     balance: mixed,
+     *     balance: array{
+     *         amount: int|float,
+     *         currencyCode: string,
+     *         available: int|float,
+     *         holds: list<array{
+     *             orderId: string,
+     *             amount: int|float,
+     *             why: string
+     *         }>
+     *     },
      *     affiliate: array{
      *         member: bool,
      *         canJoin: bool

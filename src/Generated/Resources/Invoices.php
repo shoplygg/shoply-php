@@ -18,7 +18,7 @@ final class Invoices
     /**
      * **List invoices**
      *
-     * The invoices the store has raised, a page at a time, newest first. An invoice is an order the store made for a buyer to pay: `orderId` is that order, and `payUrl` the page it is paid on. A payment link is listed with them (`kind` is `link`): an amount and what it is for (`title`), with no buyer on it (`email` is empty) until it is emailed to somebody or paid. One made in another currency than the store's says what the buyer is asked for in `charge`.
+     * The invoices the store has raised, a page at a time, newest first. An invoice is an order the store made for a buyer to pay: `orderId` is that order, and `payUrl` the page it is paid on. A payment link is listed with them (`kind` is `link`): an amount and what it is for (`title`), with no buyer on it (`email` is empty) until it is emailed to somebody or paid. One made in another currency than the store's says what the buyer is asked for in `charge`. `overdue` is past its due date, so it can no longer be paid. `closed` is unpaid and past its due date with no payment keeping it open, so it is cancelled within minutes.
      *
      * Needs the `invoices.read` permission (Read Invoices).
      *
@@ -61,7 +61,8 @@ final class Invoices
      *     currencyCode: string,
      *     status: string,
      *     itemCount: int|float,
-     *     paidAt: mixed
+     *     paidAt: mixed,
+     *     closed: bool
      * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/invoices/list-invoices

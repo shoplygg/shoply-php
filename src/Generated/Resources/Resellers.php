@@ -369,7 +369,7 @@ final class Resellers
     /**
      * **Remove a reseller**
      *
-     * Removes a reseller from the store: their team can no longer sign in, and their API keys, delivery URLs and team invites are deleted. Their records are kept: their orders and top-ups stay in List reseller orders and List top-ups, and Get a reseller still answers them, with `removedAt` and their balance history. Refused with `reseller_has_balance` while they hold a balance: set it to zero first. A removed reseller is in no list of resellers, and does not count against the store's plan.
+     * Removes a reseller from the store: their team can no longer sign in, and their API keys, delivery URLs and team invites are deleted. Their records are kept: their orders and top-ups stay in List reseller orders and List top-ups, and Get a reseller still answers them, with `removedAt` and their balance history. Refused with `reseller_has_balance` while they hold a balance: set it to zero first. Their top-ups not yet paid are cancelled, and while one is being paid the answer is `reseller_topup_paying` (409): ask again once it has its answer, so the money is on their balance first. A removed reseller is in no list of resellers, and does not count against the store's plan.
      *
      * Needs the `resellers.write` permission (Change Resellers).
      *

@@ -18,7 +18,7 @@ final class ResellerTopUps
     /**
      * **List top-ups**
      *
-     * Money resellers put on their balance, paid on the store's checkout with its own payment methods, newest first, 25 a page. `state` is `paid`, `waiting` (for the reseller to pay), `checking` (paid with one of the store's custom methods, and waiting for the store), `expired` (not paid in the store's unpaid order time) or `taken_back` (its payment was taken back by the bank, and came off the balance). A top-up's `id` is the order it is paid with. `meta.counts` is how many in each state, and `meta.figures` the last 30 days'.
+     * Money resellers put on their balance, paid on the store's checkout with its own payment methods, newest first, 25 a page. `state` is `paid`, `waiting` (for the reseller to pay), `checking` (paid with one of the store's custom methods, and waiting for the store), `expired` (not paid in the store's unpaid order time) or `taken_back` (its payment was taken back by the bank, and came off the balance). A top-up's `id` is the order it is paid with. `held` is why a `waiting` one is held for its payment and does not expire, or null: `reason`, `lines` and `providers`, as on an order. `meta.counts` is how many in each state, and `meta.figures` the last 30 days'.
      *
      * Needs the `resellers.read` permission (Read Resellers).
      *
@@ -47,7 +47,8 @@ final class ResellerTopUps
      *     state: string,
      *     method: string,
      *     createdAt: string,
-     *     paidAt: mixed
+     *     paidAt: mixed,
+     *     held: mixed
      * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/resellers/list-top-ups
