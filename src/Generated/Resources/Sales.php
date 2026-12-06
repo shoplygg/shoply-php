@@ -65,8 +65,8 @@ final class Sales
      * - `value` (required): How much comes off: above 0 and up to 100 for `percent`, an amount with at most 2 decimals for `fixed`.
      * - `appliesTo`: Every product, or only the ones in `targets`. Left out, it is "all".
      * - `targets`: The products on sale when `appliesTo` is `some`. Each names a product, and optionally one variant of it.
-     * - `startsAt` (required): When it starts, as a date and time.
-     * - `endsAt` (required): When it ends, as a date and time. After `startsAt`, and not already past.
+     * - `startsAt`: When it starts, as a date and time. Left out or empty, it has no start: it runs from when it is switched on.
+     * - `endsAt`: When it ends, as a date and time, after `startsAt` and, for a new sale, not already past. Left out or empty, it has no end: it runs until it is switched off.
      * - `couponRule`: What coupons do while the sale runs. `rest`: a coupon counts only the items in the cart that are not on sale. `all`: coupons work on sale items too. `none`: no coupon works anywhere in the store. Left out, it is "rest".
      * - `exceptions`: Up to 100 coupons or coupon categories that `couponRule` is turned around for.
      * - `enabled`: Whether the sale runs when its time comes. Left out, it is true.
@@ -82,8 +82,8 @@ final class Sales
      *         productId: string,
      *         variantId?: string
      *     }>,
-     *     startsAt: string,
-     *     endsAt: string,
+     *     startsAt?: string,
+     *     endsAt?: string,
      *     couponRule?: 'rest'|'all'|'none',
      *     exceptions?: list<array{
      *         kind: 'coupon'|'category',
@@ -171,8 +171,8 @@ final class Sales
      * - `value` (required): How much comes off: above 0 and up to 100 for `percent`, an amount with at most 2 decimals for `fixed`.
      * - `appliesTo`: Every product, or only the ones in `targets`. Left out, it is "all".
      * - `targets`: The products on sale when `appliesTo` is `some`. Each names a product, and optionally one variant of it.
-     * - `startsAt` (required): When it starts, as a date and time.
-     * - `endsAt` (required): When it ends, as a date and time. After `startsAt`, and not already past.
+     * - `startsAt`: When it starts, as a date and time. Left out or empty, it has no start: it runs from when it is switched on.
+     * - `endsAt`: When it ends, as a date and time, after `startsAt` and, for a new sale, not already past. Left out or empty, it has no end: it runs until it is switched off.
      * - `couponRule`: What coupons do while the sale runs. `rest`: a coupon counts only the items in the cart that are not on sale. `all`: coupons work on sale items too. `none`: no coupon works anywhere in the store. Left out, it is "rest".
      * - `exceptions`: Up to 100 coupons or coupon categories that `couponRule` is turned around for.
      * - `enabled`: Whether the sale runs when its time comes. Left out, it is true.
@@ -190,8 +190,8 @@ final class Sales
      *         productId: string,
      *         variantId?: string
      *     }>,
-     *     startsAt: string,
-     *     endsAt: string,
+     *     startsAt?: string,
+     *     endsAt?: string,
      *     couponRule?: 'rest'|'all'|'none',
      *     exceptions?: list<array{
      *         kind: 'coupon'|'category',

@@ -114,7 +114,7 @@ final class Customers
      *
      * The customers the same filters would list, as a CSV file: each one's email, when they were first seen, the orders they paid for and what they spent in the store's currency today, with what they spent in any other in a column of its own, their first and last paid order, their store balance, their affiliate code and balance where they have one, their tags, and whether they are subscribed to the store's news and offers. Every customer the filters match is in the file, however many: it is sent as it is read. Add `check=1` for `{ rows }`, how many it would have, which is not counted. A store exports at most 30 files every 10 minutes, orders, customers, fraud events, blacklist rules and allowlist entries together, whoever asks: after that the answer is 429.
      *
-     * Needs the `customers.read` permission (Read Customers). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
+     * Needs the `customers.read` permission (Read Customers). A key somebody on the store's team made, or an app they connected, also needs their team to have "Export Customers", as the dashboard asks of them: without it, it is refused (`team_permission`). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
      *
      * Fields:
      *
@@ -565,10 +565,12 @@ final class Customers
      * Fields:
      *
      * - `tags` (required): The IDs of the store's tags they wear.
+     * - `expectedVersion`: The customer's `tagsVersion` you last read. Sent, the change is refused with `stale_write` if their own tags have changed since. Left out, it is saved whatever happened in between.
      *
      * @param string $customerId The customer.
      * @param array{
-     *     tags: list<string>
+     *     tags: list<string>,
+     *     expectedVersion?: string
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return list<array{

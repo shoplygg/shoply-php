@@ -323,7 +323,7 @@ final class Store
      *
      * What the store's emails say, which alerts it is sent, the coupon for a first order, and whether an order with no review is given one (`autoReviews`). Its Discord webhook is answered only as saved or not. These settings are changed in the dashboard.
      *
-     * Needs the `store.read` permission (Read Store).
+     * Needs the `store.read` permission (Read Store). A key somebody on the store's team made, or an app they connected, also needs their team to have "Change Emails and Alerts" or "Change Order Settings", as the dashboard asks of them: without it, it is refused (`team_permission`).
      *
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{

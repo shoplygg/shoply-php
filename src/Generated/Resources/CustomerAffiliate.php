@@ -220,6 +220,8 @@ final class CustomerAffiliate
      *
      * Moves commission from the affiliate balance to the buyer's store balance, to spend at checkout, where the store allows it.
      *
+     * Send an `Idempotency-Key`, and the same key sent again is answered as the first request was, whatever its `amount`, and moves nothing more. Without one, each request moves the amount.
+     *
      * Needs the buyer's token: `Authorization: Bearer shoply_ct_...`, from Sign in with the code.
      *
      * It is counted for the buyer's token: 30 changes in ten minutes.

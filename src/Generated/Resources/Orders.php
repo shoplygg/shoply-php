@@ -139,7 +139,7 @@ final class Orders
      *
      * The orders the same filters would list, as a CSV file: a row an order with every field its page shows (when it was paid, the fee, tax, balance and affiliate in it, the currency it was charged in, the billing address), or a row a product line with `rows=lines`. The first thirteen columns are always Order ID, Created, Email, Status, Payment, Currency, Subtotal, Discount, Total, Coupon, Country, Items and Products, in that order. No delivered key is in it. Every order the filters match is in the file, however many: it is sent as it is read, with no length given. Add `check=1` for `{ rows }`, how many it would have, which is not counted. A store exports at most 30 files every 10 minutes, orders, customers, fraud events, blacklist rules and allowlist entries together, whoever asks: after that the answer is 429.
      *
-     * Needs the `orders.read` permission (Read Orders). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
+     * Needs the `orders.read` permission (Read Orders). A key somebody on the store's team made, or an app they connected, also needs their team to have "Export Orders", as the dashboard asks of them: without it, it is refused (`team_permission`). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
      *
      * Fields:
      *
@@ -558,7 +558,7 @@ final class Orders
     /**
      * **Reject a payment to check**
      *
-     * Rejects the payment a buyer says they made with a custom method, and cancels the order. Its coupon's use is handed back, and the buyer is not emailed.
+     * Rejects the payment a buyer says they made with a custom method, and cancels the order. Its coupon's use is handed back, and the buyer is not emailed. An order that is already paid, such as one marked paid while its payment waited, is refused with `422` `payment_not_rejected`.
      *
      * Needs the `orders.fulfil` permission (Deliver Orders).
      *
@@ -599,7 +599,7 @@ final class Orders
      *
      * Sets the store's own note on the order. The buyer never sees it.
      *
-     * Needs the `orders.write` permission (Change Orders).
+     * Needs the `orders.write` permission (Change Orders). A key somebody on the store's team made, or an app they connected, also needs their team to have "Deliver Orders", as the dashboard asks of them: without it, it is refused (`team_permission`).
      *
      * Fields:
      *

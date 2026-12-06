@@ -125,7 +125,7 @@ final class Storefronts
      *
      * A storefront to keep, work on or hand on: its design, and every file of its code when it has code of its own, as text. `storefront` in the answer is what "Import a storefront" takes.
      *
-     * Needs the `storefronts.read` permission (Read Storefronts). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
+     * Needs the `storefronts.read` permission (Read Storefronts). A key somebody on the store's team made, or an app they connected, also needs their team to have "Edit Storefronts", as the dashboard asks of them: without it, it is refused (`team_permission`). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
      *
      * @param string $storefrontId The storefront.
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
@@ -371,7 +371,7 @@ final class Storefronts
      *
      * Whether this storefront can be edited as code (`available`), whether it has files of its own yet (`started`), and when it has: every file with its SHA-256 `hash`, what is wrong in the templates (`code.problems`), the count of changes to its files (`code.rev`) and to its design (`version`), which "Publish a storefront's code" takes, and a link to look at the draft on the store's own address for an hour (`preview`: its `url`, with `param` set to `token` in the query string). A file you changed that a later release of the theme changed too has `behind`, the release you edited it on (null on every other file), and the storefront says how many in `storefront.themeChanged`; "Get a file" answers what the release changed in it. A file's text is "Get a file", or every file at once in "Export a storefront".
      *
-     * Needs the `storefronts.read` permission (Read Storefronts).
+     * Needs the `storefronts.read` permission (Read Storefronts). A key somebody on the store's team made, or an app they connected, also needs their team to have "Edit Storefronts", as the dashboard asks of them: without it, it is refused (`team_permission`).
      *
      * @param string $storefrontId The storefront.
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
@@ -502,7 +502,7 @@ final class Storefronts
      *
      * One file of the storefront's draft, with its text in `content` and its SHA-256 in `hash`. `file_not_found` for a path it does not have. For a file you changed that a later release of the theme changed too (`behind` is the release you edited it on), `themeChange` has the theme's text on either side of that release: `before`, from the release in `from`, and `now`. Saving the theme's text into the file, or resetting it in the code studio, clears `behind`, as Keep Mine there does.
      *
-     * Needs the `storefronts.read` permission (Read Storefronts).
+     * Needs the `storefronts.read` permission (Read Storefronts). A key somebody on the store's team made, or an app they connected, also needs their team to have "Edit Storefronts", as the dashboard asks of them: without it, it is refused (`team_permission`).
      *
      * Fields:
      *

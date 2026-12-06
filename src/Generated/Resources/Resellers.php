@@ -398,12 +398,14 @@ final class Resellers
      * - `mode` (required): Add to it, take from it, or set it to exactly this.
      * - `amount` (required): How much, in the panel's currency, with at most 2 decimals.
      * - `note`: Why, up to 500 characters. The reseller reads it.
+     * - `expectedBalance`: With `set`, the balance you read before choosing the figure. If it moved since, nothing is set, and the answer is `409` `balance_changed` with `balance` as it is now. Left out, `set` writes over whatever came in meanwhile.
      *
      * @param string $resellerId The reseller.
      * @param array{
      *     mode: 'add'|'subtract'|'set',
      *     amount: int|float,
-     *     note?: string
+     *     note?: string,
+     *     expectedBalance?: int|float
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{

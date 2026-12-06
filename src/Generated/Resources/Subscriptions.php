@@ -473,7 +473,7 @@ final class Subscriptions
     /**
      * **Resume a subscription**
      *
-     * Ends a pause now, whoever paused it. Refused with 409 for one that is not paused. The subscription as `data`, with `meta.history` (what happened to it, newest first) and `meta.orders` (its first order and every renewal).
+     * Ends a pause now, whether the store or the buyer paused it. Refused with 409 (`not_paused`) for one that is not paused, and for one Shoply paused while it has the store offline, which resumes by itself when the store is back. The subscription as `data`, with `meta.history` (what happened to it, newest first) and `meta.orders` (its first order and every renewal).
      *
      * Needs the `subscriptions.write` permission (Change Subscriptions).
      *

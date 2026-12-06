@@ -25,9 +25,13 @@ abstract class CustomerBase implements Caller
     /**
      * **Send a sign-in code**
      *
-     * Emails a six-digit code to the address a buyer typed, for them to type back with Sign in with the code. The code works for 10 minutes, five tries.
+     * Emails a six-digit code to the address a buyer typed, for them to type back with Sign in with the code. The code works for 10 minutes. Asked for with a `device`, it ends after five wrong tries. Asked for without one, it takes five wrong tries from one address, and ends after 50 in all.
      *
-     * The answer is the same for any address, and a code is only mailed to an address that has orders at the store, so this cannot be used to find out who has bought there. One address is sent a code a minute at most, five an hour and ten a day: past that the answer is `code_cooldown` with `resendIn`, the seconds to wait. A store sends 60 codes an hour at most, and past that the answer is `store_busy`. Other stores' codes never count against it.
+     * The answer is the same for any address, and a code is only mailed to an address that has orders at the store, so this cannot be used to find out who has bought there.
+     *
+     * Send `device`, an id your page or app makes once for the buyer's browser or device and keeps, and send the same with Sign in with the code: a code asked for with one is taken only with it, and nobody else asking for codes under the buyer's address ends it or uses up its tries.
+     *
+     * Each `device` is sent a code a minute at most, five an hour and ten a day, and so are all the asks that send none, together. One address is sent 15 an hour and 30 a day, whoever asks. Past either, the answer is `code_cooldown` with `resendIn`, the seconds to wait. A store sends 60 codes an hour at most, and past that the answer is `store_busy`. Other stores' codes never count against it.
      *
      * Call it from the buyer's own device. It is counted for the address that asks, 10 an hour, so a server asking for every buyer would run out at once.
      *
@@ -36,9 +40,11 @@ abstract class CustomerBase implements Caller
      * Fields:
      *
      * - `email` (required): The address the buyer bought with.
+     * - `device`: An id your page or app keeps for this browser or device. The code is then taken only with the same.
      *
      * @param array{
-     *     email: string
+     *     email: string,
+     *     device?: string
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
@@ -61,7 +67,7 @@ abstract class CustomerBase implements Caller
      *
      * Keep it where only your page or app can read it, never in an address. A buyer holds 20 tokens at a store at most: a 21st ends their oldest.
      *
-     * A wrong code is `code_wrong`, and a code past its 10 minutes or its five tries is `code_expired`. After 20 wrong codes in a day for one address, none is checked for it until the day is over (`code_paused`).
+     * A wrong code is `code_wrong`, and a code past its 10 minutes or its wrong tries is `code_expired`, as is one asked for with a `device` and sent without it or with another. Five wrong tries at a code from one address are refused after with `rate_limited` and `Retry-After`, and the code is left as it is. After 20 wrong codes in a day for one address, none is checked for it until the day is over (`code_paused`).
      *
      * It is counted for the address that asks: 30 in fifteen minutes.
      *
@@ -69,10 +75,12 @@ abstract class CustomerBase implements Caller
      *
      * - `email` (required): The address the code was sent to.
      * - `code` (required): The six digits from the email.
+     * - `device`: The `device` the code was asked for with, where it was.
      *
      * @param array{
      *     email: string,
-     *     code: string
+     *     code: string,
+     *     device?: string
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
@@ -96,7 +104,7 @@ abstract class CustomerBase implements Caller
      *
      * `balance` is null where they hold none. `amount` is all of it and `available` what they can spend now. `holds` is what is on hold of the rest: each order with part of it, how much, and `why`: `coming` (the payment is on its way), `unconfirmed` (nobody can say yet whether it was paid) or `part_paid` (only part of the payment has arrived). It is used when the payment arrives, and released when the payment fails or the order is cancelled.
      *
-     * `downloads.files` and `downloads.instructions` are every paid order's together. `downloads.orders` is the same an order at a time, newest first, as the customer panel shows it: each with what it bought, its own files and its own instructions. The store's `buttons` and `general` notes go with every order.
+     * `downloads.files` and `downloads.instructions` are every paid order's together. `downloads.orders` is the same an order at a time, newest first, as the customer panel shows it: each with what it bought, its own files and its own instructions. The store's `buttons` and `general` notes go with every order but one whose goods are held, which is there with nothing in it: `accessEnded`, `accessPaused` (the day the pause ends) or `accessHeld` says which, as Get an order's do.
      *
      * `affiliate` is null unless the store has an affiliate programme the buyer is in or may join, and `subscriptions` says whether they have ever had one. Keys are not listed here: Get an order has them.
      *
@@ -164,7 +172,10 @@ abstract class CustomerBase implements Caller
      *                 productName: mixed,
      *                 variantName: mixed,
      *                 text: mixed
-     *             }>
+     *             }>,
+     *             accessEnded: bool,
+     *             accessPaused: mixed,
+     *             accessHeld: bool
      *         }>
      *     },
      *     supportUrl: string

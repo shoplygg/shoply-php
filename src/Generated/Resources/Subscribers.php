@@ -124,7 +124,7 @@ final class Subscribers
      *
      * The subscribers the same filters would list, as a CSV file. Add `check=1` for `{ rows }`, how many it would have, which is not counted. A store exports at most 30 files every 10 minutes, every kind together, whoever asks: after that the answer is 429.
      *
-     * Needs the `marketing.read` permission (Read Email Marketing). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
+     * Needs the `marketing.read` permission (Read Email Marketing). A key somebody on the store's team made, or an app they connected, also needs their team to have "Export Subscribers", as the dashboard asks of them: without it, it is refused (`team_permission`). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
      *
      * Fields:
      *
