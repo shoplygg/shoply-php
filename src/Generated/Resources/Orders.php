@@ -383,7 +383,9 @@ final class Orders
      *
      * Completes a pending or cancelled order as a payment would: it is delivered, its receipt is sent and it counts as revenue. For money that reached you some other way.
      *
-     * Refused if any line cannot be delivered in full, so an order is never half delivered. Refused for an order that was refunded or charged back, and for a checkout the buyer never pressed Pay on, which has nobody to deliver to.
+     * A checkout its buyer never pressed Pay on is submitted first, as Pay submits it: priced as the catalogue stands, its coupon used, its buyer made a customer. One with no email is refused, as it has nobody to deliver to.
+     *
+     * Refused if any line cannot be delivered in full, so an order is never half delivered, and for an order that was refunded or charged back.
      *
      * Needs the `orders.fulfil` permission (Deliver Orders).
      *
