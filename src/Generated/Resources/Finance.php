@@ -108,6 +108,7 @@ final class Finance
      *     }>,
      *     products: list<array{
      *         id: string,
+     *         kind: string,
      *         name: string,
      *         image: mixed,
      *         expenses: int|float,

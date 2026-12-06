@@ -64,7 +64,8 @@ final class Customers
      *         name: string,
      *         tone: string,
      *         automatic: bool
-     *     }>
+     *     }>,
+     *     tagsVersion: string
      * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/customers/list-customers
@@ -229,6 +230,7 @@ final class Customers
      *         tone: string,
      *         automatic: bool
      *     }>,
+     *     tagsVersion: string,
      *     balanceHistory: list<array{
      *         id: string,
      *         kind: string,
@@ -301,6 +303,7 @@ final class Customers
      *         tone: string,
      *         automatic: bool
      *     }>,
+     *     tagsVersion: string,
      *     balanceHistory: list<array{
      *         id: string,
      *         kind: string,
@@ -359,6 +362,7 @@ final class Customers
      *         tone: string,
      *         automatic: bool
      *     }>,
+     *     tagsVersion: string,
      *     balanceHistory: list<array{
      *         id: string,
      *         kind: string,
@@ -421,6 +425,7 @@ final class Customers
      *         tone: string,
      *         automatic: bool
      *     }>,
+     *     tagsVersion: string,
      *     balanceHistory: list<array{
      *         id: string,
      *         kind: string,
@@ -478,6 +483,7 @@ final class Customers
      *         tone: string,
      *         automatic: bool
      *     }>,
+     *     tagsVersion: string,
      *     balanceHistory: list<array{
      *         id: string,
      *         kind: string,
@@ -528,6 +534,7 @@ final class Customers
      *         tone: string,
      *         automatic: bool
      *     }>,
+     *     tagsVersion: string,
      *     balanceHistory: list<array{
      *         id: string,
      *         kind: string,

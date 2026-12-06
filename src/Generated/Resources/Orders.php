@@ -284,8 +284,11 @@ final class Orders
      *             why: string
      *         },
      *         subscription: mixed,
-     *         unverifiedRoles: array<mixed>
+     *         unverifiedRoles: array<mixed>,
+     *         undelivered: bool,
+     *         untaken: int|float
      *     },
+     *     credited: mixed,
      *     productSlug: string,
      *     imageUrl: mixed,
      *     customer: array{

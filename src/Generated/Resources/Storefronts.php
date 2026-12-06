@@ -33,6 +33,8 @@ final class Storefronts
      *     live: bool,
      *     createdAt: string,
      *     updatedAt: string,
+     *     draftVersion: int|float,
+     *     filesRev: int|float,
      *     code: bool,
      *     engine: string,
      *     codeOnCopy: mixed,
@@ -80,6 +82,8 @@ final class Storefronts
      *     live: bool,
      *     createdAt: string,
      *     updatedAt: string,
+     *     draftVersion: int|float,
+     *     filesRev: int|float,
      *     code: bool,
      *     engine: string,
      *     codeOnCopy: mixed,
@@ -267,6 +271,8 @@ final class Storefronts
      *     live: bool,
      *     createdAt: string,
      *     updatedAt: string,
+     *     draftVersion: int|float,
+     *     filesRev: int|float,
      *     code: bool,
      *     engine: string,
      *     codeOnCopy: mixed,
@@ -304,6 +310,8 @@ final class Storefronts
      *     live: bool,
      *     createdAt: string,
      *     updatedAt: string,
+     *     draftVersion: int|float,
+     *     filesRev: int|float,
      *     code: bool,
      *     engine: string,
      *     codeOnCopy: mixed,
@@ -332,10 +340,14 @@ final class Storefronts
      * Fields:
      *
      * - `publish`: For a storefront that was never published: publish it as it stands and make it live in one go. A mistake in one of its templates refuses it and names the file. Left out, it is false.
+     * - `draftVersion`: With `publish`, the `draftVersion` List storefronts answered for this storefront, sent with `filesRev`. Only what you read is published: a design saved or a file changed since is refused with `409` `storefront_changed`, and nothing is published. Left out with `filesRev`, the storefront is published as it stands.
+     * - `filesRev`: With `publish`, the `filesRev` List storefronts answered for this storefront, sent with `draftVersion`. One sent without the other is refused with `422` `validation_failed`, naming the one left out.
      *
      * @param string $storefrontId The storefront.
      * @param array{
-     *     publish?: bool
+     *     publish?: bool,
+     *     draftVersion?: int,
+     *     filesRev?: int
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return list<array{
@@ -348,6 +360,8 @@ final class Storefronts
      *     live: bool,
      *     createdAt: string,
      *     updatedAt: string,
+     *     draftVersion: int|float,
+     *     filesRev: int|float,
      *     code: bool,
      *     engine: string,
      *     codeOnCopy: mixed,
@@ -386,6 +400,8 @@ final class Storefronts
      *         live: bool,
      *         createdAt: string,
      *         updatedAt: string,
+     *         draftVersion: int|float,
+     *         filesRev: int|float,
      *         code: bool,
      *         engine: string,
      *         codeOnCopy: mixed,
@@ -402,6 +418,7 @@ final class Storefronts
      *     version: int|float,
      *     code: mixed,
      *     versions: array<mixed>,
+     *     kept: mixed,
      *     preview: mixed
      * }
      * @throws \Shoply\ShoplyException
@@ -432,6 +449,8 @@ final class Storefronts
      *         live: bool,
      *         createdAt: string,
      *         updatedAt: string,
+     *         draftVersion: int|float,
+     *         filesRev: int|float,
      *         code: bool,
      *         engine: string,
      *         codeOnCopy: mixed,
@@ -478,6 +497,7 @@ final class Storefronts
      *         }
      *     },
      *     versions: array<mixed>,
+     *     kept: mixed,
      *     preview: array{
      *         url: string,
      *         param: string,
@@ -767,6 +787,8 @@ final class Storefronts
      *         live: bool,
      *         createdAt: string,
      *         updatedAt: string,
+     *         draftVersion: int|float,
+     *         filesRev: int|float,
      *         code: bool,
      *         engine: string,
      *         codeOnCopy: mixed,
@@ -819,6 +841,7 @@ final class Storefronts
      *         files: int|float,
      *         createdAt: string
      *     }>,
+     *     kept: mixed,
      *     preview: array{
      *         url: string,
      *         param: string,

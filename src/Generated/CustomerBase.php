@@ -159,9 +159,11 @@ abstract class CustomerBase implements Caller
      *         instructions: list<array{
      *             productName: string,
      *             variantName: string,
-     *             text: string
+     *             text: string,
+     *             html: string
      *         }>,
      *         general: string,
+     *         generalHtml: string,
      *         orders: list<array{
      *             id: string,
      *             dateCreated: string,
@@ -171,7 +173,8 @@ abstract class CustomerBase implements Caller
      *             instructions: list<array{
      *                 productName: mixed,
      *                 variantName: mixed,
-     *                 text: mixed
+     *                 text: mixed,
+     *                 html: mixed
      *             }>,
      *             accessEnded: bool,
      *             accessPaused: mixed,

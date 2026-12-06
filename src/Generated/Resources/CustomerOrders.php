@@ -58,11 +58,13 @@ final class CustomerOrders
      *             state: string,
      *             message: string,
      *             instructions: string,
+     *             instructionsHtml: string,
      *             files: array<mixed>
      *         },
      *         addons: array<mixed>
      *     }>,
      *     general: string,
+     *     generalHtml: string,
      *     accessEnded: bool,
      *     accessPaused: mixed,
      *     accessHeld: bool,

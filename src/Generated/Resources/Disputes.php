@@ -185,7 +185,8 @@ final class Disputes
      *         status: string,
      *         amount: int|float,
      *         currency: string,
-     *         dateCreated: string
+     *         dateCreated: string,
+     *         topUp: bool
      *     },
      *     can: array{
      *         edit: bool,
@@ -285,7 +286,8 @@ final class Disputes
      *         status: string,
      *         amount: int|float,
      *         currency: string,
-     *         dateCreated: string
+     *         dateCreated: string,
+     *         topUp: bool
      *     },
      *     can: array{
      *         edit: bool,
@@ -421,7 +423,8 @@ final class Disputes
      *         status: string,
      *         amount: int|float,
      *         currency: string,
-     *         dateCreated: string
+     *         dateCreated: string,
+     *         topUp: bool
      *     },
      *     can: array{
      *         edit: bool,
@@ -580,7 +583,8 @@ final class Disputes
      *         status: string,
      *         amount: int|float,
      *         currency: string,
-     *         dateCreated: string
+     *         dateCreated: string,
+     *         topUp: bool
      *     },
      *     can: array{
      *         edit: bool,
@@ -667,7 +671,8 @@ final class Disputes
      *         status: string,
      *         amount: int|float,
      *         currency: string,
-     *         dateCreated: string
+     *         dateCreated: string,
+     *         topUp: bool
      *     },
      *     can: array{
      *         edit: bool,
