@@ -412,7 +412,9 @@ final class Orders
     /**
      * **Refund an order**
      *
-     * Refunds a completed order, all of it. Which `destination` an order can take is in `refund` on the order: a payment method that cannot send money back (crypto, always) can only be refunded as store credit or recorded.
+     * Refunds a completed order, all of it, and an order paid and never delivered, to the buyer's balance only. Which `destination` an order can take is in `refund` on the order: a payment method that cannot send money back (crypto, always) can only be refunded as store credit or recorded.
+     *
+     * An order paid and never delivered is one with `refund.undelivered` on the order. All that arrived for it is credited, and another `amount` is refused; the part of the buyer's balance it was to take was never taken (`refund.untaken`), so none of that goes back. The order is then cancelled, not refunded, and `status` in the answer says so.
      *
      * Send an `Idempotency-Key` with this request. The order is marked refunded only once the payment provider has said the money is on its way, or the buyer has been credited.
      *
