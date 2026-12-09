@@ -18,7 +18,7 @@ final class CustomerTags
     /**
      * **List customer tags**
      *
-     * The store's own tags as `data`, by name, each with `customers`, how many wear it. `meta.automatic` is Shoply's two: VIP's rule (`vipOn`, `vipSpent` in the store's currency today, counting the orders in it alone, `vipOrders` completed orders in any currency, `vipDays` the period, 0 for all time; either number 0 leaves that half out) and `disputedOn`, with `vipCustomers` and `disputedCustomers`, how many wear each today.
+     * The store's own tags as `data`, by name, each with `customers`, how many wear it, and `rule`: what puts it on by itself, `{ spent, orders, days }`, or null for one put on by hand. `meta.automatic` is Shoply's two: VIP's rule (`vipOn`, `vipSpent` in the store's currency today, counting the orders in it alone, `vipOrders` completed orders in any currency, `vipDays` the period, 0 for all time; either number 0 leaves that half out) and `disputedOn`, with `vipCustomers` and `disputedCustomers`, how many wear each today.
      *
      * Needs the `customers.read` permission (Read Customers).
      *
@@ -28,6 +28,11 @@ final class CustomerTags
      *     name: string,
      *     tone: string,
      *     automatic: bool,
+     *     rule: array{
+     *         spent: int|float,
+     *         orders: int|float,
+     *         days: int|float
+     *     },
      *     customers: int|float,
      *     coupons: int|float,
      *     version: string
@@ -43,7 +48,7 @@ final class CustomerTags
     /**
      * **Add a customer tag**
      *
-     * A tag of the store's own. A store has at most 50. Names are told apart without regard to case, and VIP and Disputed Before are Shoply's.
+     * A tag of the store's own, put on by hand, or by itself where it has a `rule`. A store has at most 50. Names are told apart without regard to case, and VIP and Disputed Before are Shoply's.
      *
      * Needs the `customers.tags` permission (Change Tags).
      *
@@ -51,10 +56,12 @@ final class CustomerTags
      *
      * - `name` (required): Its name, up to 32 characters.
      * - `tone`: Its colour. Left out, it is "neutral".
+     * - `rule`: Put on by itself, by VIP's kind of rule: `spent`, at least this on paid orders in the store's currency today, or `orders`, at least this many paid orders, each 0 to leave it out, over `days` back (0, 365, 180, 90, 30, 0 for all time). Worked out from the orders whenever it is read, so a refund or the period moving on takes it off. Null for a tag put on by hand.
      *
      * @param array{
      *     name: string,
-     *     tone?: 'neutral'|'primary'|'success'|'warning'|'danger'
+     *     tone?: 'neutral'|'primary'|'success'|'warning'|'danger',
+     *     rule?: array<string, mixed>
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
@@ -62,6 +69,7 @@ final class CustomerTags
      *     name: string,
      *     tone: string,
      *     automatic: bool,
+     *     rule: mixed,
      *     version: string
      * }
      * @throws \Shoply\ShoplyException
@@ -100,6 +108,7 @@ final class CustomerTags
      *     name: string,
      *     tone: string,
      *     automatic: bool,
+     *     rule: mixed,
      *     customers: int|float,
      *     coupons: int|float,
      *     version: string
@@ -115,7 +124,7 @@ final class CustomerTags
     /**
      * **Change a customer tag**
      *
-     * Renames a tag or changes its colour, keeping what is not sent. Everybody wearing it keeps it.
+     * Renames a tag, changes its colour or its `rule`, keeping what is not sent. Given a rule, it is taken off everybody who wore it by hand, with no `customer.untagged` for each, and worn by whoever meets the rule.
      *
      * Needs the `customers.tags` permission (Change Tags).
      *
@@ -123,12 +132,14 @@ final class CustomerTags
      *
      * - `name`: Its name, up to 32 characters.
      * - `tone`: Its colour.
+     * - `rule`: Put on by itself, by VIP's kind of rule: `spent`, at least this on paid orders in the store's currency today, or `orders`, at least this many paid orders, each 0 to leave it out, over `days` back (0, 365, 180, 90, 30, 0 for all time). Worked out from the orders whenever it is read, so a refund or the period moving on takes it off. Null for a tag put on by hand.
      * - `expectedVersion`: The tag's `version` you last read. Sent, the change is refused with `stale_write` if the tag has changed since. Left out, it is saved whatever happened in between.
      *
      * @param string $tagId The tag.
      * @param array{
      *     name?: string,
      *     tone?: 'neutral'|'primary'|'success'|'warning'|'danger',
+     *     rule?: array<string, mixed>,
      *     expectedVersion?: string
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
@@ -137,6 +148,7 @@ final class CustomerTags
      *     name: string,
      *     tone: string,
      *     automatic: bool,
+     *     rule: mixed,
      *     version: string
      * }
      * @throws \Shoply\ShoplyException
@@ -156,7 +168,20 @@ final class CustomerTags
      *
      * @param string $tagId The tag.
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
-     * @return array<mixed>
+     * @return list<array{
+     *     id: string,
+     *     name: string,
+     *     tone: string,
+     *     automatic: bool,
+     *     rule: array{
+     *         spent: int|float,
+     *         orders: int|float,
+     *         days: int|float
+     *     },
+     *     customers: int|float,
+     *     coupons: int|float,
+     *     version: string
+     * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/customers/delete-a-customer-tag
      */

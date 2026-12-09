@@ -18,7 +18,7 @@ final class Customers
     /**
      * **List customers**
      *
-     * The store's customers, a page at a time, each with how many orders they have paid for, what they have spent in the store's currency today (`totalSpend`; an order Platform Migration brought counts where it was paid on the platform it came from) and in any other (`otherSpend`, never added in or converted), their balance and their `tags`: Shoply's two first (`vip` and `disputed`, worked out from their orders as they are read), then the store's own.
+     * The store's customers, a page at a time, each with how many orders they have paid for, what they have spent in the store's currency today (`totalSpend`; an order Platform Migration brought counts where it was paid on the platform it came from) and in any other (`otherSpend`, never added in or converted), their balance and their `tags`: Shoply's two first (`vip` and `disputed`, worked out from their orders as they are read), then the store's own, `automatic` on one put on by itself, by its `rule`.
      *
      * Needs the `customers.read` permission (Read Customers).
      *
@@ -565,7 +565,7 @@ final class Customers
     /**
      * **Set a customer's tags**
      *
-     * The customer's own tags become exactly these: any not listed is taken off, any new one is put on, and each is sent as `customer.tagged` or `customer.untagged`. Shoply's two are not set here. Answers their tags.
+     * The customer's own tags become exactly these: any not listed is taken off, any new one is put on, and each is sent as `customer.tagged` or `customer.untagged`. Shoply's two are not set here, nor a tag with a `rule`, which is refused. Answers their tags.
      *
      * Needs the `customers.tags` permission (Change Tags).
      *
@@ -597,7 +597,7 @@ final class Customers
     /**
      * **Put a tag on a customer**
      *
-     * One of the store's tags on the customer. One they already wear changes nothing. Answers their tags.
+     * One of the store's tags on the customer. One they already wear changes nothing. A tag with a `rule` is put on by itself, and is refused with `tag_by_rule`. Answers their tags.
      *
      * Needs the `customers.tags` permission (Change Tags).
      *
@@ -621,7 +621,7 @@ final class Customers
     /**
      * **Take a tag off a customer**
      *
-     * One of the store's tags off the customer. One they do not wear changes nothing. Answers their tags.
+     * One of the store's tags off the customer. One they do not wear changes nothing. A tag with a `rule` is refused with `tag_by_rule`. Answers their tags.
      *
      * Needs the `customers.tags` permission (Change Tags).
      *

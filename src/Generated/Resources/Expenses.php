@@ -211,7 +211,7 @@ final class Expenses
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
      *     currency: string,
-     *     currencies: array<mixed>,
+     *     currencies: list<string>,
      *     categories: list<array{
      *         id: string,
      *         name: string,

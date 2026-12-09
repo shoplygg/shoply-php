@@ -147,7 +147,7 @@ final class ResellerProducts
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
-     *     '14bd0034-4824-49ab-b190-33ffa7a98021': list<array{
+     *     '6f111715-c31b-4113-be3b-7a126aaedb93': list<array{
      *         label: string,
      *         color: string,
      *         kind: string

@@ -181,7 +181,7 @@ final class Orders
     /**
      * **Get an order**
      *
-     * One order with everything its page shows: its lines and what each delivered, its payments, the buyer, its timeline, where it came from, `refund`, which says which ways it can be refunded, and `requests`: what Shoply sent your servers about it, each try of each webhook about the order and each line's dynamic delivery, newest first, with the first 300 characters of what came back. `customPayment` is for an order paid with one of your custom payment methods, and null for any other: the method's name, `status` (`open`, `review` while it waits for you to approve or reject it, `paid` or `rejected`), the amount, and `proof`, what the buyer sent when they said they paid (the reference, whether a proof of payment was sent, and when). `refund.unverifiedRoles` lists the Discord roles a refund would take back that may have been the buyer's before they bought, as there's no record: each has the `server`, the `buyer` there, and the `roles` by name. It's empty for none. `held` says why an unpaid order is held for its payment, and is null for any other order. Such an order is not cancelled when its time runs out. `reason` is `unconfirmed` (the payment provider could not say whether it was paid, since `since`) or `pending` (the provider says the payment is on its way), `lines` is the same as sentences, `providers` is who to look for the payment with, `renewal`, for a subscription's renewal, is what cancelling it does: `again`, another is made, or `ends`, the subscription ends, `balance` is how much of the buyer's store balance it holds, which cancelling it releases, and `again`, for a renewal whose charge got no answer and can be sent again, is the `provider`, the `reference` to look for there, and `until` when, or null. It is cancelled, and its charge sent again, in the dashboard, by somebody who has looked, and not with a key. An order brought across by Platform Migration is found by its ID on the platform it came from as well, and answers with its own `id`; what it delivered there is in its items' `deliveredKeys`, a line of it each, where that platform says.
+     * One order with everything its page shows: its lines and what each delivered, its payments, the buyer, its timeline, where it came from, `refund`, which says which ways it can be refunded, and `requests`: what Shoply sent your servers about it, each try of each webhook about the order and each line's dynamic delivery, newest first, with the first 300 characters of what came back. `customPayment` is for an order paid with one of your custom payment methods, and null for any other: the method's name, `status` (`open`, `review` while it waits for you to approve or reject it, `paid` or `rejected`), the amount, and `proof`, what the buyer sent when they said they paid (the reference, whether a proof of payment was sent, and when). `documents` is the numbers of its invoice and its credit note, `invoice` and `creditNote`, each null until it is issued: the invoice as the order is paid, the credit note when it is refunded or charged back. `orders.pdf` hands over either. `refund.unverifiedRoles` lists the Discord roles a refund would take back that may have been the buyer's before they bought, as there's no record: each has the `server`, the `buyer` there, and the `roles` by name. It's empty for none. `held` says why an unpaid order is held for its payment, and is null for any other order. Such an order is not cancelled when its time runs out. `reason` is `unconfirmed` (the payment provider could not say whether it was paid, since `since`) or `pending` (the provider says the payment is on its way), `lines` is the same as sentences, `providers` is who to look for the payment with, `renewal`, for a subscription's renewal, is what cancelling it does: `again`, another is made, or `ends`, the subscription ends, `balance` is how much of the buyer's store balance it holds, which cancelling it releases, and `again`, for a renewal whose charge got no answer and can be sent again, is the `provider`, the `reference` to look for there, and `until` when, or null. It is cancelled, and its charge sent again, in the dashboard, by somebody who has looked, and not with a key. An order brought across by Platform Migration is found by its ID on the platform it came from as well, and answers with its own `id`; what it delivered there is in its items' `deliveredKeys`, a line of it each, where that platform says.
      *
      * Needs the `orders.read` permission (Read Orders).
      *
@@ -313,6 +313,10 @@ final class Orders
      *     payments: array<mixed>,
      *     held: mixed,
      *     invoice: mixed,
+     *     documents: array{
+     *         invoice: string,
+     *         creditNote: mixed
+     *     },
      *     disputes: array<mixed>,
      *     discord: mixed,
      *     review: mixed,
@@ -363,19 +367,26 @@ final class Orders
     /**
      * **Get an order's PDF**
      *
-     * The order's invoice as a PDF file. Every order has one, paid or not.
+     * The order's invoice as a PDF file. Every order has one, paid or not: a paid one's is the invoice issued as it was paid, with its number in the store's series. With `doc=credit-note`, its credit note in place of it, which an order refunded or charged back has: `not_found` for one that has none. `documents` on the order says which it has.
      *
      * Needs the `orders.read` permission (Read Orders). It is one of the heavier reads, and is counted against a smaller budget of its own: 60 a minute for each key.
      *
+     * Fields:
+     *
+     * - `doc`: `credit-note` for the order's credit note in place of its invoice.
+     *
      * @param string $orderId The order. The ID in a checkout's address is the order's ID.
+     * @param array{
+     *     doc?: 'credit-note'
+     * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return \Shoply\File
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/orders/get-an-orders-pdf
      */
-    public function pdf(string $orderId, array $options = []): \Shoply\File
+    public function pdf(string $orderId, array $params = [], array $options = []): \Shoply\File
     {
-        return $this->caller->call('orders.pdf', [$orderId], [], $options);
+        return $this->caller->call('orders.pdf', [$orderId], $params, $options);
     }
 
     /**
