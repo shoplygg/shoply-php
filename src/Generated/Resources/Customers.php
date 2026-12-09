@@ -18,7 +18,7 @@ final class Customers
     /**
      * **List customers**
      *
-     * The store's customers, a page at a time, each with how many orders they have paid for, what they have spent in the store's currency today (`totalSpend`) and in any other (`otherSpend`, never added in or converted), their balance and their `tags`: Shoply's two first (`vip` and `disputed`, worked out from their orders as they are read), then the store's own.
+     * The store's customers, a page at a time, each with how many orders they have paid for, what they have spent in the store's currency today (`totalSpend`; an order Platform Migration brought counts where it was paid on the platform it came from) and in any other (`otherSpend`, never added in or converted), their balance and their `tags`: Shoply's two first (`vip` and `disputed`, worked out from their orders as they are read), then the store's own.
      *
      * Needs the `customers.read` permission (Read Customers).
      *
@@ -210,7 +210,7 @@ final class Customers
     /**
      * **Get a customer**
      *
-     * One customer: their orders, what they have spent in the store's currency today (`totalSpend`, over `paidInCurrency` of their paid orders) and in any other (`otherSpend`), their balance and its history, what of it is on hold (`balanceHolds`: each order, how much, and why: `coming`, `unconfirmed` or `part_paid`), their `tags`, whether they are blacklisted, and their affiliate figures if they are one.
+     * One customer: their orders, what they have spent in the store's currency today (`totalSpend`, over `paidInCurrency` of their paid orders, an order Platform Migration brought among them where it was paid on the platform it came from) and in any other (`otherSpend`), their balance and its history, what of it is on hold (`balanceHolds`: each order, how much, and why: `coming`, `unconfirmed` or `part_paid`), their `tags`, whether they are blacklisted, and their affiliate figures if they are one.
      *
      * Needs the `customers.read` permission (Read Customers).
      *

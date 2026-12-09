@@ -82,7 +82,7 @@ final class CustomerTags
      * Fields:
      *
      * - `vipOn`: Whether VIP is put on.
-     * - `vipSpent`: A VIP has spent at least this on completed orders in the store's currency today, as `totalSpend` counts it: what a buyer paid in another is not counted. 0 leaves it out.
+     * - `vipSpent`: A VIP has spent at least this on paid orders in the store's currency today, as `totalSpend` counts it: what a buyer paid in another is not counted. 0 leaves it out.
      * - `vipOrders`: Or paid for at least this many orders. 0 leaves it out.
      * - `vipDays`: Over this many days back, 0 for all time.
      * - `disputedOn`: Whether Disputed Before is put on: a dispute on any of their orders, won or lost.

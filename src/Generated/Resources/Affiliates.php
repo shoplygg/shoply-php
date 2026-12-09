@@ -278,7 +278,7 @@ final class Affiliates
     /**
      * **List referred orders**
      *
-     * The orders that came through affiliates' links, newest first, each with what it earned. `state` is `credited` (paid, and the commission is on the affiliate's balance), `waiting` (not paid yet) or `back` (refunded or charged back, and the commission taken back).
+     * The orders that came through affiliates' links, newest first, each with what it earned. `state` is `credited` (paid, and the commission is on the affiliate's balance), `waiting` (not paid yet), `back` (refunded or charged back, and the commission taken back) or `imported` (brought by Platform Migration, referred and paid on the platform it came from, and earning nothing here, its `commission` 0).
      *
      * Needs the `affiliates.read` permission (Read Affiliates).
      *
