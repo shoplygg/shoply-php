@@ -48,7 +48,8 @@ final class Analytics
      *         to: string,
      *         days: int|float,
      *         timezone: string,
-     *         inProgress: bool
+     *         inProgress: bool,
+     *         comparedUntil: mixed
      *     },
      *     currencyCode: string,
      *     otherCurrencies: array<mixed>,
@@ -328,6 +329,25 @@ final class Analytics
      *         sessions: int|float
      *     },
      *     affiliates: array<mixed>,
+     *     sold: array{
+     *         channels: array<mixed>,
+     *         websites: array<mixed>,
+     *         campaigns: array<mixed>,
+     *         affiliates: array<mixed>,
+     *         noVisit: array{
+     *             orders: int|float,
+     *             revenue: int|float
+     *         },
+     *         all: array{
+     *             sessions: int|float,
+     *             orders: int|float,
+     *             revenue: int|float,
+     *             visitOrders: int|float,
+     *             visitRevenue: int|float,
+     *             conversionRate: int|float,
+     *             change: mixed
+     *         }
+     *     },
      *     countries: array{
      *         rows: array<mixed>,
      *         distinct: int|float

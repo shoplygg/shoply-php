@@ -112,6 +112,8 @@ final class Finance
      *         name: string,
      *         image: mixed,
      *         expenses: int|float,
+     *         costAmount: mixed,
+     *         costPercent: mixed,
      *         variants: list<array{
      *             id: string,
      *             label: string,
