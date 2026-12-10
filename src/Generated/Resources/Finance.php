@@ -285,7 +285,7 @@ final class Finance
     /**
      * **Set a variant's cost**
      *
-     * What one sale of a variant costs the store, as an amount or as a share of what it sold for: what the buyer paid for it, after its sale price and discounts, without tax. Send neither to clear it. The cost is stamped onto each order line when the order is paid, so a later change does not rewrite old months. Refused with `business_details_required` until the store has its business details.
+     * What one sale of a variant costs the store, as an amount or as a share of what it sold for: what the buyer paid for it, after its sale price and discounts, without tax. Send neither to clear it. The cost is stamped onto each order line when the order is paid, so a later change does not rewrite old months unless `rewritePast` is sent. `past` in the answer is how many lines already sold have no cost, and `pastDiffering` how many have another than the variant's cost gives now, or one where it has none. Refused with `business_details_required` until the store has its business details.
      *
      * Needs the `finance.write` permission (Change Finance).
      *
@@ -294,12 +294,14 @@ final class Finance
      * - `amount`: The cost of one, in the store's currency.
      * - `percent`: Or the cost as a percent of what each one sold for.
      * - `applyToPast`: Whether to give this cost to the lines already sold that have none. `past` in the answer says how many such lines there are. Left out, it is false.
+     * - `rewritePast`: Whether to give the variant's cost as it is now to every line already sold, replacing the cost each was stamped with: its product's where the variant has none, and none where neither has one. `pastDiffering` in the answer says how many it would change. Left out, it is false.
      *
      * @param string $variantId The variant.
      * @param array{
      *     amount?: int|float,
      *     percent?: int|float,
-     *     applyToPast?: bool
+     *     applyToPast?: bool,
+     *     rewritePast?: bool
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
@@ -307,7 +309,8 @@ final class Finance
      *     costAmount: int|float,
      *     costPercent: mixed,
      *     stamped: int|float,
-     *     past: int|float
+     *     past: int|float,
+     *     pastDiffering: int|float
      * }
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/finance/set-a-variants-cost

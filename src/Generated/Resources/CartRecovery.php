@@ -120,7 +120,7 @@ final class CartRecovery
     /**
      * **List carts**
      *
-     * The checkouts buyers left in the period, newest first, 25 a page, each with where it stands. A cart's `id` is its checkout's order ID. `state` is `waiting` (its first email is to come, `note` says when), `not_emailed` (it will not be written to, `note` says why), `first`, `declined` or `second` (the email it last had), `recovered`, `unsubscribed`, or `stopped` (let go with nothing sent). `emailedAt` and `secondEmailAt` are when its emails went, `couponCode` the second email's coupon, `clickedAt` when a browser first opened its button, and `recoveredOrderId` and `recoveredAt` the order that paid: the cart's own, or the checkout its button opened.
+     * The checkouts buyers left in the period, newest first, 25 a page, each with where it stands. A cart's `id` is its checkout's order ID. `state` is `waiting` (its first email is to come, `note` says when), `not_emailed` (it will not be written to, `note` says why), `first`, `declined` or `second` (the email it last had), `recovered` (paid after its buyer came through an email's button), `paid` (paid since its email without the button, so not recovered), `unsubscribed`, or `stopped` (let go with nothing sent). `emailedAt` and `secondEmailAt` are when its emails went, `couponCode` the second email's coupon, `clickedAt` when its buyer first came through its button (a browser opening it, or the checkout it led to loading), and `recoveredOrderId` and `recoveredAt` the order that paid: the cart's own, or the checkout its button opened.
      *
      * Needs the `recovery.read` permission (Read Cart Recovery).
      *
