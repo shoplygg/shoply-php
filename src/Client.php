@@ -21,7 +21,7 @@ use Shoply\Generated\ClientBase;
  */
 class Client extends ClientBase
 {
-    public const VERSION = '0.13.2';
+    public const VERSION = '0.13.3';
 
     private Transport $transport;
 

@@ -222,7 +222,8 @@ final class Analytics
      *         to: string,
      *         days: int|float,
      *         timezone: string,
-     *         inProgress: bool
+     *         inProgress: bool,
+     *         comparedUntil: mixed
      *     },
      *     currencyCode: string,
      *     totals: array{
