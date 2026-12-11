@@ -153,7 +153,7 @@ final class CustomerAffiliate
      *
      * Fields:
      *
-     * - `code` (required): What the link ends in: letters, digits and dashes, as long as `limits` on the affiliate page says. One affiliate a code in a store.
+     * - `code` (required): What the link ends in: letters, digits, dashes and underscores, a dash or an underscore never first or last, as long as `limits` on the affiliate page says. One affiliate a code in a store.
      *
      * @param array{
      *     code: string

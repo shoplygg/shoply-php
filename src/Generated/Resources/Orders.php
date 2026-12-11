@@ -289,6 +289,7 @@ final class Orders
      *         untaken: int|float
      *     },
      *     credited: mixed,
+     *     checkoutUrl: string,
      *     productSlug: string,
      *     imageUrl: mixed,
      *     customer: array{
