@@ -18,10 +18,23 @@ final class Affiliates
     /**
      * **List affiliates**
      *
-     * Every affiliate of the store, each with their link, their rates, what their link has led to, what they have earned and what they are owed. `meta.totals` adds them up, and `meta.programme` is the programme's settings. A store holds up to 500, so the list is not paged.
+     * Every affiliate of the store, each with their link, their rates, what their link has led to, what they have earned and what they are owed. `meta.totals` adds them up, and `meta.programme` is the programme's settings. A store holds up to 500, so the list is not paged. With a `range`, `clicks`, `orders`, `revenue`, `earned`, `paidOut` and `paidAsCredit` are what happened in that period, and `meta.referred` counts the referred orders placed in it; `balance` and `requested` are what is owed now, whatever the period.
      *
      * Needs the `affiliates.read` permission (Read Affiliates).
      *
+     * Fields:
+     *
+     * - `range`: The period: `today`, `yesterday`, `7d`, `30d`, `this_week`, `last_week`, `this_month`, `last_month`, `this_year`, `custom` with `from` and `to`, or `all`. Left out, it is "all".
+     * - `from`: With `range` `custom`: the first day, as YYYY-MM-DD.
+     * - `to`: With `range` `custom`: the last day, as YYYY-MM-DD.
+     * - `tz`: The time zone the days are read in, as an IANA name. Left out, UTC.
+     *
+     * @param array{
+     *     range?: string,
+     *     from?: string,
+     *     to?: string,
+     *     tz?: string
+     * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return list<array{
      *     id: string,
@@ -47,9 +60,9 @@ final class Affiliates
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/affiliates/list-affiliates
      */
-    public function list(array $options = []): mixed
+    public function list(array $params = [], array $options = []): mixed
     {
-        return $this->caller->call('affiliates.list', [], [], $options);
+        return $this->caller->call('affiliates.list', [], $params, $options);
     }
 
     /**
@@ -287,11 +300,19 @@ final class Affiliates
      * - `page`: Which page of the list. The first is 1. Left out, it is 1.
      * - `perPage`: How many a page holds. Left out, it is 25.
      * - `affiliate`: Only one affiliate's orders, by the affiliate's ID.
+     * - `range`: Only orders placed in this period: `today`, `yesterday`, `7d`, `30d`, `this_week`, `last_week`, `this_month`, `last_month`, `this_year`, `custom` with `from` and `to`, or `all`. Left out, it is "all".
+     * - `from`: With `range` `custom`: the first day, as YYYY-MM-DD.
+     * - `to`: With `range` `custom`: the last day, as YYYY-MM-DD.
+     * - `tz`: The time zone the days are read in, as an IANA name. Left out, UTC.
      *
      * @param array{
      *     page?: int,
      *     perPage?: int,
-     *     affiliate?: string
+     *     affiliate?: string,
+     *     range?: string,
+     *     from?: string,
+     *     to?: string,
+     *     tz?: string
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return \Shoply\Page<mixed>
