@@ -289,15 +289,33 @@ final class Analytics
      *         retentionDays: int|float
      *     },
      *     landing: array{
-     *         rows: array<mixed>,
+     *         rows: list<array{
+     *             key: string,
+     *             sessions: int|float,
+     *             share: int|float,
+     *             bounceRate: int|float,
+     *             avgEngagedSeconds: int|float
+     *         }>,
      *         distinct: int|float
      *     },
      *     exit: array{
-     *         rows: array<mixed>,
+     *         rows: list<array{
+     *             key: string,
+     *             sessions: int|float,
+     *             share: int|float,
+     *             bounceRate: int|float,
+     *             avgEngagedSeconds: int|float
+     *         }>,
      *         distinct: int|float
      *     },
      *     channels: array{
-     *         rows: array<mixed>,
+     *         rows: list<array{
+     *             key: string,
+     *             sessions: int|float,
+     *             share: int|float,
+     *             bounceRate: int|float,
+     *             avgEngagedSeconds: int|float
+     *         }>,
      *         distinct: int|float
      *     },
      *     referrers: array{
@@ -305,7 +323,13 @@ final class Analytics
      *         distinct: int|float
      *     },
      *     devices: array{
-     *         rows: array<mixed>,
+     *         rows: list<array{
+     *             key: string,
+     *             sessions: int|float,
+     *             share: int|float,
+     *             bounceRate: int|float,
+     *             avgEngagedSeconds: int|float
+     *         }>,
      *         distinct: int|float
      *     },
      *     browsers: array{
@@ -331,7 +355,15 @@ final class Analytics
      *     },
      *     affiliates: array<mixed>,
      *     sold: array{
-     *         channels: array<mixed>,
+     *         channels: list<array{
+     *             sessions: int|float,
+     *             key: string,
+     *             orders: int|float,
+     *             revenue: int|float,
+     *             previousRevenue: int|float,
+     *             conversionRate: int|float,
+     *             change: mixed
+     *         }>,
      *         websites: array<mixed>,
      *         campaigns: array<mixed>,
      *         affiliates: array<mixed>,
@@ -350,11 +382,29 @@ final class Analytics
      *         }
      *     },
      *     countries: array{
-     *         rows: array<mixed>,
+     *         rows: list<array{
+     *             key: string,
+     *             sessions: int|float,
+     *             share: int|float,
+     *             bounceRate: int|float,
+     *             avgEngagedSeconds: int|float,
+     *             name: string,
+     *             latitude: int|float,
+     *             longitude: int|float
+     *         }>,
      *         distinct: int|float
      *     },
      *     cities: array{
-     *         rows: array<mixed>
+     *         rows: list<array{
+     *             city: string,
+     *             region: mixed,
+     *             countryCode: string,
+     *             country: string,
+     *             sessions: int|float,
+     *             share: int|float,
+     *             latitude: int|float,
+     *             longitude: int|float
+     *         }>
      *     }
      * }
      * @throws \Shoply\ShoplyException
@@ -368,7 +418,7 @@ final class Analytics
     /**
      * **Get the live view**
      *
-     * What is happening on the store now: who is on it and where, the checkouts and orders of the last ten minutes, and the day's running totals.
+     * What is happening on the store now: who is on it and where, the checkouts and orders of the last five minutes, the newest sales, and the day so far by country, with its totals against yesterday by the same time.
      *
      * Needs the `analytics.read` permission (Read Analytics).
      *
@@ -397,16 +447,65 @@ final class Analytics
      *     },
      *     today: array{
      *         sessions: int|float,
+     *         visitors: int|float,
      *         views: int|float,
      *         orders: int|float,
      *         revenue: int|float,
      *         from: string,
-     *         timezone: string
+     *         timezone: string,
+     *         change: array{
+     *             revenue: mixed,
+     *             orders: mixed,
+     *             visitors: mixed
+     *         }
      *     },
-     *     visitors: array<mixed>,
+     *     visitors: list<array{
+     *         latitude: int|float,
+     *         longitude: int|float,
+     *         approximate: bool,
+     *         id: int|float,
+     *         countryCode: string,
+     *         country: string,
+     *         city: string,
+     *         region: mixed,
+     *         device: string,
+     *         carted: bool,
+     *         views: int|float,
+     *         ageSeconds: int|float,
+     *         idleSeconds: int|float,
+     *         path: string,
+     *         source: mixed
+     *     }>,
      *     orders: array<mixed>,
+     *     latest: list<array{
+     *         latitude: mixed,
+     *         longitude: mixed,
+     *         approximate: bool,
+     *         id: string,
+     *         productName: string,
+     *         itemCount: int|float,
+     *         amount: int|float,
+     *         currency: string,
+     *         countryCode: mixed,
+     *         country: mixed,
+     *         city: mixed,
+     *         ageSeconds: int|float
+     *     }>,
+     *     countries: list<array{
+     *         countryCode: string,
+     *         country: string,
+     *         visitors: int|float,
+     *         latitude: int|float,
+     *         longitude: int|float
+     *     }>,
      *     topPages: array<mixed>,
-     *     topLocations: array<mixed>
+     *     topLocations: list<array{
+     *         countryCode: string,
+     *         country: string,
+     *         sessions: int|float,
+     *         latitude: int|float,
+     *         longitude: int|float
+     *     }>
      * }
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/analytics/get-the-live-view
@@ -419,7 +518,7 @@ final class Analytics
     /**
      * **Get visitors now**
      *
-     * How many visitors are on the store now: one number, counted over the last ten minutes.
+     * How many visitors are on the store now: one number, counted over the last five minutes.
      *
      * Needs the `analytics.read` permission (Read Analytics).
      *
