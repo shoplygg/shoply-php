@@ -18,7 +18,7 @@ final class Products
     /**
      * **List products**
      *
-     * The store's products, in the store's own order, each with its variants, pictures, categories and stock counts. A store holds as many as its plan does, up to 1,000: ask for them a page at a time with `page` or `perPage`, and `pages` and `total` say how many there are. With neither, every product, in one answer.
+     * The store's products, in the store's own order, each with its variants, pictures, categories and stock counts. A store holds as many as its plan does, up to 1,000: ask for them a page at a time with `page` or `perPage`, and `pages` and `total` say how many there are. With neither, every product, in one answer. The delivery instructions, the product's and each variant's, are sent only to a key with `stock.read` as well: without it each is empty, and the product says `goodsHidden`.
      *
      * Needs the `products.read` permission (Read Products).
      *
@@ -129,7 +129,7 @@ final class Products
      * - `description`: What the product page says. Plain text with a few marks: a line that starts with `#` is a heading, one that starts with `-` is a point of a list, a blank line ends a paragraph, and `**bold**` and backticks for code work inside a line.
      * - `visibility`: `public` is listed and can be bought. `unlisted` can be bought by whoever has its link. `private` cannot be bought. `on_hold` is listed as a public product is and cannot be bought: its page says it is on hold, and every checkout refuses it. Left out, it is "public".
      * - `variants` (required): The product's options, 1 to 100 of them, in the order buyers see them. A variant of the product that is not in this list is removed.
-     * - `deliveryInstructions`: Text sent to the buyer with every variant of the product once the order is paid, whatever the variant delivers, up to 20,000 characters. A variant's own instructions are sent after it. Empty is none. Left out on an update, it stays as it is.
+     * - `deliveryInstructions`: Text sent to the buyer with every variant of the product once the order is paid, whatever the variant delivers, up to 20,000 characters. A variant's own instructions are sent after it. Empty is none. Left out on an update, it stays as it is. Read and changed with `stock.read` as well: from a key without it, text that isn't empty is refused, and empty or left out keeps what is there.
      * - `categoryIds`: The categories it is in. Left out on an update, they stay as they are.
      * - `isBestSeller`: Whether the storefront marks it as a best seller. Left out, it is false.
      * - `badges`: Up to 3 short labels on the product. Left out on an update, they stay as they are.
@@ -277,7 +277,7 @@ final class Products
     /**
      * **Get a product**
      *
-     * One product, with everything its editor shows.
+     * One product, with everything its editor shows. Its delivery instructions, and each variant's, are sent only to a key with `stock.read` as well: without it each is empty, and the product says `goodsHidden`.
      *
      * Needs the `products.read` permission (Read Products).
      *
@@ -376,7 +376,7 @@ final class Products
      * - `description`: What the product page says. Plain text with a few marks: a line that starts with `#` is a heading, one that starts with `-` is a point of a list, a blank line ends a paragraph, and `**bold**` and backticks for code work inside a line.
      * - `visibility`: `public` is listed and can be bought. `unlisted` can be bought by whoever has its link. `private` cannot be bought. `on_hold` is listed as a public product is and cannot be bought: its page says it is on hold, and every checkout refuses it. Left out, it is "public".
      * - `variants` (required): The product's options, 1 to 100 of them, in the order buyers see them. A variant of the product that is not in this list is removed.
-     * - `deliveryInstructions`: Text sent to the buyer with every variant of the product once the order is paid, whatever the variant delivers, up to 20,000 characters. A variant's own instructions are sent after it. Empty is none. Left out on an update, it stays as it is.
+     * - `deliveryInstructions`: Text sent to the buyer with every variant of the product once the order is paid, whatever the variant delivers, up to 20,000 characters. A variant's own instructions are sent after it. Empty is none. Left out on an update, it stays as it is. Read and changed with `stock.read` as well: from a key without it, text that isn't empty is refused, and empty or left out keeps what is there.
      * - `categoryIds`: The categories it is in. Left out on an update, they stay as they are.
      * - `isBestSeller`: Whether the storefront marks it as a best seller. Left out, it is false.
      * - `badges`: Up to 3 short labels on the product. Left out on an update, they stay as they are.
@@ -609,7 +609,7 @@ final class Products
      * - `visibility`: A visibility for all of them.
      * - `isBestSeller`: Whether all of them are marked as best sellers.
      * - `paymentMethods`: A payment method's name, and `block` or `allow`. `block` adds the method to each product's blocked list. `allow` takes it off the product and off every variant of it.
-     * - `deliveryInstructions`: Instructions for every variant of all of them, up to 20,000 characters, in place of what each has. Empty takes them off. A variant's own instructions are not touched.
+     * - `deliveryInstructions`: Instructions for every variant of all of them, up to 20,000 characters, in place of what each has. Empty takes them off. A variant's own instructions are not touched. Needs `stock.read` as well.
      * - `discordRoles`: A Discord role as `server ID:role ID`, and `give` or `stop`. `give` adds it to what every variant of each product gives. `stop` takes it off the product and off every variant of it.
      * - `discordLinking`: Whether buyers of all of them must link their Discord at checkout, for the whole product.
      *

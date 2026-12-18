@@ -219,7 +219,7 @@ final class Affiliates
     /**
      * **Change an affiliate's balance**
      *
-     * Adds to, takes from or sets what an affiliate is owed. Send an `Idempotency-Key` with this request.
+     * Adds to, takes from or sets what an affiliate is owed. Adding to it and setting it need the `customers.balance` permission as well, since an affiliate may move what they are owed to their balance at the store. Send an `Idempotency-Key` with this request.
      *
      * Needs the `affiliates.payouts` permission (Answer Payouts).
      *

@@ -112,6 +112,8 @@ final class Orders
      *         lineTotal: int|float,
      *         upsellId: mixed,
      *         addonOf: mixed,
+     *         replacementGroup: mixed,
+     *         replacedIn: mixed,
      *         deliveredKeys: array<mixed>,
      *         redeliveryCount: int|float,
      *         lastRedeliveredAt: mixed,
@@ -249,6 +251,8 @@ final class Orders
      *         lineTotal: int|float,
      *         upsellId: mixed,
      *         addonOf: mixed,
+     *         replacementGroup: mixed,
+     *         replacedIn: mixed,
      *         deliveredKeys: list<string>,
      *         redeliveryCount: int|float,
      *         lastRedeliveredAt: mixed,
@@ -432,6 +436,8 @@ final class Orders
      *
      * Send an `Idempotency-Key` with this request. The order is marked refunded only once the payment provider has said the money is on its way, or the buyer has been credited.
      *
+     * A refund that adds to the buyer's balance needs the `customers.balance` permission as well: one to `balance`, and any refund of an order their balance paid part of (`refund.fromBalance`), since that part always goes back to it. Without it the answer is 403 `missing_scope`, and nothing is refunded.
+     *
      * A refund does not end a subscription the order started or renews: it carries on and renews as before, unless `cancelSubscription` says to cancel it too. Which subscription that is, while it is running, is `refund.subscription` on the order.
      *
      * Needs the `orders.refund` permission (Refund Orders).
@@ -470,9 +476,11 @@ final class Orders
      *
      * Gives the buyer fresh license keys for the order's lines and emails them. The keys those lines held before are revoked, not returned to stock, so this costs stock: it is for a key that did not work.
      *
+     * With `replace`, it sends other products in place of the lines named in `itemIds`: each is added to the order as a line of its own at no charge, delivered as that product delivers (keys, files, instructions or your delivery endpoint), and emailed. The order's total stays as it is, and the lines sent are not counted as sold. The lines replaced keep their keys working unless `keysOff` turns them off. Up to 20 products, and up to 100 of each. Refused with `redelivery_failed` (422) and a `shortfall` if any of them cannot be sent in full: then nothing is sent. In the order, a line sent has `replacementGroup`, and a line replaced has `replacedIn`.
+     *
      * It goes to the order's own email address. Sending an order to another address is done in the dashboard.
      *
-     * One order is delivered again at most ten times an hour, whoever asks: after that the answer is 429.
+     * One order is delivered again at most ten times an hour, whoever asks, a replacement included: after that the answer is 429.
      *
      * Refused with `access_held` (409) while the buyer's access to the order is taken back: a dispute on it took its keys and files back, or the subscription it belongs to is paused or has ended.
      *
@@ -481,10 +489,17 @@ final class Orders
      * Fields:
      *
      * - `itemIds`: The order's lines to act on, by their IDs. Left out, every line it applies to.
+     * - `replace`: Other products to send in place of the lines in `itemIds`, which are then required. Up to 20.
+     * - `keysOff`: With `replace`: whether the replaced lines' keys are turned off. They are revoked, as a delivery again revokes them. Left out, it is true.
      *
      * @param string $orderId The order. The ID in a checkout's address is the order's ID.
      * @param array{
-     *     itemIds?: list<int>
+     *     itemIds?: list<int>,
+     *     replace?: list<array{
+     *         variantId: string,
+     *         quantity: int
+     *     }>,
+     *     keysOff?: bool
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
      * @return array{
