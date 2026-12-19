@@ -18,7 +18,7 @@ final class PaymentMethods
     /**
      * **List payment methods**
      *
-     * Every payment method Shoply supports, and for each whether this store has connected it and switched it on, in the order its checkout offers them. Never a method's credentials. `meta.balance` says whether buyers may pay with their store balance. A method's name here is the name the rest of the API uses for it. `meta.order` is every method the store has connected and every custom payment method it has (paid outside Shoply: "List custom payment methods"), by name or id, in the checkout's one order. Each method's `unpaidHours` is its own time for an unpaid order, or null for the store's, which is `meta.unpaid.hours`; `meta.routing.providers` is the card methods Payment Routing chooses between.
+     * Every payment method Shoply supports, and for each whether this store has connected it and switched it on, in the order its checkout offers them. Never a method's credentials. `meta.balance` says whether buyers may pay with their store balance. A method's name here is the name the rest of the API uses for it. `meta.order` is every method the store has connected and every custom payment method it has (paid outside Shoply: "List custom payment methods"), by name or id, in the checkout's one order. Each method's `unpaidHours` is its own time for an unpaid order, or null for the store's, which is `meta.unpaid.hours`; `meta.routing.providers` is the card methods Payment Routing chooses between. Its `minOrder` and `maxOrder` are the smallest and largest order it takes, in the store's currency, null for none ("Set a payment method's order limits").
      *
      * Needs the `payments.read` permission (Read Payment Methods).
      *
@@ -70,6 +70,9 @@ final class PaymentMethods
      *         choices: array<mixed>
      *     }>,
      *     unpaidHours: mixed,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: mixed,
      *     updatedAt: mixed,
      *     version: mixed
      * }>
@@ -192,6 +195,9 @@ final class PaymentMethods
      *         choices: array<mixed>
      *     }>,
      *     unpaidHours: mixed,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: mixed,
      *     updatedAt: mixed,
      *     version: mixed
      * }>
@@ -265,6 +271,9 @@ final class PaymentMethods
      *         choices: array<mixed>
      *     }>,
      *     unpaidHours: mixed,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: string,
      *     updatedAt: string,
      *     version: string
      * }>
@@ -339,6 +348,9 @@ final class PaymentMethods
      *         choices: array<mixed>
      *     }>,
      *     unpaidHours: int|float,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: string,
      *     updatedAt: string,
      *     version: string
      * }>
@@ -348,5 +360,34 @@ final class PaymentMethods
     public function setMethodUnpaidHours(string $provider, array $params, array $options = []): mixed
     {
         return $this->caller->call('paymentMethods.setMethodUnpaidHours', [$provider], $params, $options);
+    }
+
+    /**
+     * **Set a payment method's order limits**
+     *
+     * The smallest and largest order a payment method takes, connected or custom, in the store's currency. Both are set at once: one left out or null is none. What is held to them is what the method would charge: the order after its coupon, with tax and that method's own fee, less a part the buyer's balance pays. At checkout a method outside them is shown greyed out with its limits, and Pay refuses it. Answers the method's limits and their `limitsVersion`.
+     *
+     * Needs the `payments.write` permission (Change Payment Methods).
+     *
+     * Fields:
+     *
+     * - `minOrder`: The smallest order, above 0. Null for none.
+     * - `maxOrder`: The largest order, at least `minOrder`. Null for none.
+     * - `expectedVersion`: The method's `limitsVersion` you last read. Sent, the change is refused with `stale_write` if its limits have changed since. Left out, they are saved whatever happened in between.
+     *
+     * @param string $provider The payment method, by its name in "List payment methods", or a custom payment method's id.
+     * @param array{
+     *     minOrder?: int|float,
+     *     maxOrder?: int|float,
+     *     expectedVersion?: string
+     * } $params
+     * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options
+     * @return mixed
+     * @throws \Shoply\ShoplyException
+     * @see https://docs.shoply.gg/api-reference/payment-methods/set-a-payment-methods-order-limits
+     */
+    public function setLimits(string $provider, array $params = [], array $options = []): mixed
+    {
+        return $this->caller->call('paymentMethods.setLimits', [$provider], $params, $options);
     }
 }

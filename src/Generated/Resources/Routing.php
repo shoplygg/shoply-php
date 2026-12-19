@@ -274,7 +274,7 @@ final class Routing
     /**
      * **Change a processor**
      *
-     * Sets a processor's share and limits, all five at once: one left out is no limit, and a share left out is 0. Caps count every paid order through the method, routed or not, over the UTC month and day. Answers the whole of Payment Routing again, as "Get Payment Routing" does.
+     * Sets a processor's share and caps, all three at once: a cap left out is no cap, and a share left out is 0. Caps count every paid order through the method, routed or not, over the UTC month and day. Its `minOrder` and `maxOrder` are its payment method's own order limits, set with "Set a payment method's order limits", and are not taken here. Answers the whole of Payment Routing again, as "Get Payment Routing" does.
      *
      * Needs the `routing.write` permission (Change Payment Routing).
      *
@@ -283,8 +283,6 @@ final class Routing
      * - `share`: Its share of the month's volume, as a whole percent from 0 to 100, for `mode` `share`.
      * - `capMonth`: The most it is given in a UTC month, in the store's currency. Empty for no cap.
      * - `capDay`: The most it is given in a UTC day. No more than `capMonth`.
-     * - `minOrder`: The smallest order it is given.
-     * - `maxOrder`: The largest order it is given. At least `minOrder`.
      * - `expectedVersion`: The processor's `version` (in `processors`) you last read. Sent, the change is refused with `stale_write` if that processor has changed since. Left out, it is saved whatever happened in between.
      *
      * @param string $provider The processor, by its payment method's name in "List payment methods".
@@ -292,8 +290,6 @@ final class Routing
      *     share?: int,
      *     capMonth?: int|float,
      *     capDay?: int|float,
-     *     minOrder?: int|float,
-     *     maxOrder?: int|float,
      *     expectedVersion?: string
      * } $params
      * @param array{idempotencyKey?: string, timeout?: int|float, maxRetries?: int, headers?: array<string, string>} $options

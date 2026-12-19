@@ -18,7 +18,7 @@ final class CustomMethods
     /**
      * **List custom payment methods**
      *
-     * The store's custom payment methods. Where each stands at checkout among the connected methods is `meta.order` in "List payment methods". `meta.max` is how many a store may have, and `meta.variables` the words its instructions and address may fill in.
+     * The store's custom payment methods. Where each stands at checkout among the connected methods is `meta.order` in "List payment methods". `meta.max` is how many a store may have, and `meta.variables` the words its instructions and address may fill in. A method's `minOrder` and `maxOrder` are the smallest and largest order it takes, null for none ("Set a payment method's order limits").
      *
      * Needs the `payments.read` permission (Read Payment Methods).
      *
@@ -34,7 +34,10 @@ final class CustomMethods
      *     asksProof: bool,
      *     requiresPicture: bool,
      *     enabled: bool,
-     *     version: string
+     *     version: string,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: string
      * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/custom-payment-methods/list-custom-payment-methods
@@ -84,7 +87,10 @@ final class CustomMethods
      *     asksProof: bool,
      *     requiresPicture: bool,
      *     enabled: bool,
-     *     version: string
+     *     version: string,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: string
      * }
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/custom-payment-methods/create-a-custom-payment-method
@@ -137,7 +143,10 @@ final class CustomMethods
      *     asksProof: bool,
      *     requiresPicture: bool,
      *     enabled: bool,
-     *     version: string
+     *     version: string,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: string
      * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/custom-payment-methods/update-a-custom-payment-method
@@ -167,7 +176,10 @@ final class CustomMethods
      *     asksProof: bool,
      *     requiresPicture: bool,
      *     enabled: bool,
-     *     version: string
+     *     version: string,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: string
      * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/custom-payment-methods/delete-a-custom-payment-method
@@ -204,7 +216,10 @@ final class CustomMethods
      *     asksProof: bool,
      *     requiresPicture: bool,
      *     enabled: bool,
-     *     version: string
+     *     version: string,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: string
      * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/custom-payment-methods/switch-a-custom-payment-method-on-or-off
@@ -240,7 +255,10 @@ final class CustomMethods
      *     asksProof: bool,
      *     requiresPicture: bool,
      *     enabled: bool,
-     *     version: string
+     *     version: string,
+     *     minOrder: mixed,
+     *     maxOrder: mixed,
+     *     limitsVersion: string
      * }>
      * @throws \Shoply\ShoplyException
      * @see https://docs.shoply.gg/api-reference/custom-payment-methods/sort-custom-payment-methods
